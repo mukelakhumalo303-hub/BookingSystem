@@ -1,0 +1,194 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "9TPbVeVZyIuA"
+      },
+      "source": [
+        "# Week 1.4: Prompt Engineering for Digital Twins\n",
+        "\n",
+        "## Learning Objectives\n",
+        "- Master different prompting techniques\n",
+        "- Understand zero-shot, few-shot, and chain-of-thought\n",
+        "- Apply prompting to digital twin interactions\n",
+        "\n",
+        "## Key Insight\n",
+        "> 'Moving from Chat to System Instructions'"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "AljfCvTfyIuC"
+      },
+      "source": [
+        "import numpy as np\n",
+        "import matplotlib.pyplot as plt\n",
+        "from typing import List, Dict\n",
+        "\n",
+        "print('✅ Ready for prompting exercises!')"
+      ],
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "kaRS8PMHyIuE"
+      },
+      "source": [
+        "## Part 1: Prompting Fundamentals\n",
+        "\n",
+        "### 1.1 Zero-Shot Prompting"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "metadata": {
+        "id": "LEVDrcs2yIuE"
+      },
+      "source": [
+        "# Example prompts for digital twin\n",
+        "zero_shot_examples = [\n",
+        "    {\n",
+        "        'task': 'activity_prediction',\n",
+        "        'prompt': 'Predict the next activity: I just finished work, had dinner, and now...',\n",
+        "        'expected': 'leisure/relaxation activity'\n",
+        "    },\n",
+        "    {\n",
+        "        'task': 'preference_extraction',\n",
+        "        'prompt': 'Extract preferences from: I love outdoor activities but hate crowded places',\n",
+        "        'expected': {'likes': ['outdoor', 'quiet'], 'dislikes': ['crowds']}\n",
+        "    }\n",
+        "]\n",
+        "\n",
+        "print('Zero-Shot Examples:')\n",
+        "for ex in zero_shot_examples:\n",
+        "    print(f\"\\nTask: {ex['task']}\")\n",
+        "    print(f\"Prompt: {ex['prompt']}\")\n",
+        "    print(f\"Expected: {ex['expected']}\")"
+      ],
+      "outputs": []
+    },
+    {
+      "cell_type": "markdown",
+      "metadata": {
+        "id": "aLZ6PqfSyIuF"
+      },
+      "source": [
+        "### 🎯 Exercise 1.1 (Easy): Create Your Prompts\n",
+        "\n",
+        "**Task**: Design prompts for your digital twin use case."
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": 7,
+      "metadata": {
+        "id": "lP_2rpD1yIuF",
+        "outputId": "0cbb3581-a5f3-4af8-8da2-7b8a7327780d",
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        }
+      },
+      "source": [
+        "# YOUR CODE HERE\n",
+        "few_shot_examples = [\n",
+        "    {\n",
+        "        'task': 'activity_prediction',\n",
+        "        'prompt': (\n",
+        "            'Predict the next activity based on the examples:\\n\\n'\n",
+        "            'Input: I just woke up, brushed my teeth, and brewed coffee.\\n'\n",
+        "            'Output: breakfast/morning routine\\n\\n'\n",
+        "            'Input: I packed my gym bag, put on running shoes, and filled my'\n",
+        "            ' water bottle.\\n'\n",
+        "            'Output: exercise/workout\\n\\n'\n",
+        "            'Input: I just finished work, had dinner, and now...\\n'\n",
+        "            'Output:'\n",
+        "        ),\n",
+        "        'expected': 'leisure/relaxation activity',\n",
+        "    },\n",
+        "    {\n",
+        "        'task': 'preference_extraction',\n",
+        "        'prompt': (\n",
+        "            'Extract preferences into likes and dislikes based on the'\n",
+        "            ' examples:\\n\\n'\n",
+        "            'Input: I enjoy spicy food and quiet cafes, but I cannot stand loud'\n",
+        "            ' music.\\n'\n",
+        "            \"Output: {'likes': ['spicy food', 'quiet cafes'], 'dislikes':\"\n",
+        "            \" ['loud music']}\\n\\n\"\n",
+        "            'Input: Morning runs are great, though I hate waking up before 6'\n",
+        "            ' AM.\\n'\n",
+        "            \"Output: {'likes': ['morning runs'], 'dislikes': ['waking up\"\n",
+        "            \" early']}\\n\\n\"\n",
+        "            'Input: I love outdoor activities but hate crowded places\\n'\n",
+        "            'Output:'\n",
+        "        ),\n",
+        "        'expected': {'likes': ['outdoor', 'quiet'], 'dislikes': ['crowds']},\n",
+        "    },\n",
+        "]\n",
+        "\n",
+        "print('Few-Shot Examples:')\n",
+        "for ex in few_shot_examples:\n",
+        "  print(f\"\\nTask: {ex['task']}\")\n",
+        "  print(f\"Prompt:\\n{ex['prompt']}\")\n",
+        "  print(f\"Expected: {ex['expected']}\")"
+      ],
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Few-Shot Examples:\n",
+            "\n",
+            "Task: activity_prediction\n",
+            "Prompt:\n",
+            "Predict the next activity based on the examples:\n",
+            "\n",
+            "Input: I just woke up, brushed my teeth, and brewed coffee.\n",
+            "Output: breakfast/morning routine\n",
+            "\n",
+            "Input: I packed my gym bag, put on running shoes, and filled my water bottle.\n",
+            "Output: exercise/workout\n",
+            "\n",
+            "Input: I just finished work, had dinner, and now...\n",
+            "Output:\n",
+            "Expected: leisure/relaxation activity\n",
+            "\n",
+            "Task: preference_extraction\n",
+            "Prompt:\n",
+            "Extract preferences into likes and dislikes based on the examples:\n",
+            "\n",
+            "Input: I enjoy spicy food and quiet cafes, but I cannot stand loud music.\n",
+            "Output: {'likes': ['spicy food', 'quiet cafes'], 'dislikes': ['loud music']}\n",
+            "\n",
+            "Input: Morning runs are great, though I hate waking up before 6 AM.\n",
+            "Output: {'likes': ['morning runs'], 'dislikes': ['waking up early']}\n",
+            "\n",
+            "Input: I love outdoor activities but hate crowded places\n",
+            "Output:\n",
+            "Expected: {'likes': ['outdoor', 'quiet'], 'dislikes': ['crowds']}\n"
+          ]
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "kernelspec": {
+      "display_name": "Python 3",
+      "language": "python",
+      "name": "python3"
+    },
+    "language_info": {
+      "name": "python",
+      "version": "3.8.0"
+    },
+    "colab": {
+      "provenance": []
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 0
+}
